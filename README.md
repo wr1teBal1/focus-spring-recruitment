@@ -30,6 +30,9 @@
 ### 2. HTML/JS 前端页面
 *   **布局**：页面左侧为 Markdown 文本输入框，右侧为 HTML 实时渲染预览区。
 *   **交互**：当用户在左侧输入时，前端通过异步请求（如 `fetch`）调用后端接口，并将结果实时展示在右侧。
+*   **扩展语法支持（进阶 🔥）**：前端需配合后端支持代码块高亮（Syntax Highlighting）和数学公式（MathJax/KaTeX）的渲染。
+*   **同步滚动（进阶 🔥）**：当用户滚动左侧编辑区时，右侧预览区应智能跟随滚动，保持内容对齐（反之亦然）。
+    *   *注意：简单的百分比滚动无法满足长短不一的段落对齐，考察是否能实现基于元素的同步。*
 
 ---
 
@@ -37,16 +40,17 @@
 
 本项目将全程在 GitHub 上进行追踪，请务必仔细阅读以下要求：
 
-### 1. 运行环境 🐧
-*   项目必须能够在 **Linux 环境** 中部署和启动（推荐 Ubuntu，版本不限）。
-*   **方式一（本地虚拟机）**：在本地使用 VMware / VirtualBox / WSL2 安装 Ubuntu 虚拟机。
-*   **方式二（云服务器 - 推荐 ）**：自费在阿里云/腾讯云购买轻量应用服务器（新人约 68 元/年），通过 SSH 连接。此方式拥有公网 IP，网站访问更方便，且更贴近真实生产环境。
-*   推荐使用 Anaconda / Miniconda 进行环境隔离。
+### 1. 运行环境与交付物 🐧
+*   **基础要求**：项目必须能够在 **Linux 环境** 中部署和启动（推荐 Ubuntu）。
+*   **进阶要求（Docker）🔥**：除了 Conda 环境，你必须编写 `Dockerfile` 和 `docker-compose.yml`。
+    *   要求：评审官在一台安装了 Docker 的机器上，仅需运行 `docker-compose up` 即可启动你的完整服务（无需手动安装 Python 或 Node）。
+*   **环境隔离**：推荐使用 Anaconda / Miniconda 进行开发时的环境隔离。
 
-### 2. 版本控制（每日提交） 🔄
+### 2. 版本控制与 CI/CD 🔄
 *   在 GitHub 上创建一个 **Public** 仓库。
-*   **严禁**在最后一天一次性提交所有代码。你需要按照开发进度，**每天进行 Commit 并 Push**。我们将通过 Commit History 评估你的任务拆解能力和开发节奏。
-*   Commit Message 需言简意赅，符合社区规范。
+*   **严禁**在最后一天一次性提交所有代码。你需要按照开发进度，**每天进行 Commit 并 Push**。
+*   **GitHub Actions（进阶 🔥）**：在仓库中配置 GitHub Actions。
+    *   要求：每次 Push 代码时，自动运行代码风格检查（如 `flake8`）和单元测试（如 `pytest`）。
 
 ### 3. 每日进度与学习感悟日志（重点！📝）
 *   在仓库中创建一个 `LEARNING_LOG.md` 文件（或按天创建文档）。
@@ -81,16 +85,20 @@
     *   在 Ubuntu 中安装 Anaconda 或 Miniconda。
     *   使用 conda 创建并激活独立的 Python 虚拟环境。
     *   选型轻量级 Web 框架（如 FastAPI 或 Flask），跑通基础的 HTTP 响应。
-*   **Day 3：核心转换逻辑**
+*   **Day 3：核心转换逻辑与测试**
     *   使用 conda/pip 安装 Markdown 转换库。
-    *   实现核心 API 接口并用测试工具（cURL/Postman 等）测试通过。
-*   **Day 4：前端页面基础**
+    *   实现核心 API 接口并编写单元测试（Pytest）。
+    *   配置 GitHub Actions 实现自动测试。
+*   **Day 4：前端页面与扩展语法**
     *   编写基础的 HTML 和 CSS，完成页面左右分栏布局。
-*   **Day 5：前后端联调**
-    *   编写 JavaScript 逻辑，打通前后端 `fetch` 数据交互，实现转换效果。
-*   **Day 6：工程集成与环境导出**
-    *   配置后端路由，让 Python 服务直接托管你的 HTML 静态网页。
-    *   导出 conda 环境依赖文件，编写 `start.sh` 启动脚本。
+    *   引入 Highlight.js 或 MathJax，支持代码高亮和公式渲染。
+*   **Day 5：前后端联调与同步滚动**
+    *   编写 JavaScript 逻辑，打通前后端 `fetch` 数据交互。
+    *   攻克“同步滚动”难点，实现左右两侧内容的对齐滚动。
+*   **Day 6：容器化与工程集成**
+    *   编写 `Dockerfile` 和 `docker-compose.yml`。
+    *   验证 `docker-compose up` 一键启动。
+    *   导出 conda 环境依赖文件，编写 `start.sh`（作为备用启动方式）。
 *   **Day 7：文档完善与最终发布**
     *   完善 `README.md` 项目操作指南。
     *   撰写七天完整的总结日志。
@@ -103,6 +111,8 @@
 在这七天的实战体验中，只要你认真通关，你将切实学会并掌握：
 *   **现代 IDE 的使用**：VS Code / Cursor / Trae 的高阶用法。
 *   **Linux 基础**：Linux 环境（虚拟机或云服务器）的搭建与配置。
+*   **容器化技术**：Docker 与 Docker Compose 的实战应用。
+*   **CI/CD**：GitHub Actions 自动化流水线的配置。
 *   **环境隔离**：Conda 虚拟环境管理。
 *   **版本控制**：Git 标准流程与 GitHub 协作规范。
 *   **工程规范**：Python 代码组织与 Web 开发基础。
